@@ -1,0 +1,19 @@
+{
+  "name": "narrative-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "ports:free": "kill-port 3000 3001",
+    "dev": "npm run ports:free && concurrently -n cms,editor -c cyan,magenta \"npm run dev:cms\" \"npm run dev:editor\"",
+    "dev:cms": "npm run dev -w @narrative-platform/cms",
+    "dev:editor": "npm run dev -w @narrative-platform/editor",
+    "seed": "npm run seed -w @narrative-platform/cms",
+    "build": "npm run build -w @narrative-platform/cms && npm run build -w @narrative-platform/editor"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "kill-port": "^2.0.1"
+  }
+}

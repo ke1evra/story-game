@@ -1,0 +1,25 @@
+---
+description: Next.js editor — React Flow, inspector, Payload client
+globs: apps/editor/**/*,**/editor/**/*
+alwaysApply: false
+---
+
+# Editor UI layer
+
+## Структура UI
+
+- **Canvas:** узлы Scene/Ending (опционально Branch позже); рёбра — переходы. Детали — скил `canvas-editor-boundaries`.
+- **Inspector / property panel:** диалоги, выборы, условия, эффекты, метаданные сцены.
+- Состояние редактора (selection, pan, zoom) — локально или в префетах; **данные сценария** — из Payload и обратно через мутации. Слои domain / persistence / runtime / UI — скил `editor-separation-of-concerns`.
+
+## Синхронизация
+
+- Маппинг Payload ↔ React Flow в отдельном модуле (например `features/graph/sync`), без дублирования типов «второй модели».
+- После сохранения — опираться на ответ API или инвалидацию запросов, а не на ручной рассинхрон.
+
+## UX для сценариста
+
+- Валидация графа — отдельная панель или модалка со списком ошибок и переходом к узлу.
+- Не блокировать весь UI при одной ошибке валидации, если сохранение частично допустимо (политику согласовать с продуктом).
+
+Детальные режимы экрана, зоны и визуальные состояния — см. `narrative-canvas-editor-ui.mdc` (Editor UI Designer). Стиль кода, хуки и структура файлов — `frontend-implementation-engineer.mdc`.

@@ -1,0 +1,18 @@
+---
+description: Shared packages — types, validators, no UI
+globs: packages/**/*
+alwaysApply: false
+---
+
+# Shared packages
+
+## Назначение
+
+- `packages/types` — DTO, union-типы для Condition/Effect, контракты API; разводи domain vs persistence vs runtime DTO (скил `editor-separation-of-concerns`).
+- `packages/graph-validator` (или аналог) — чистые функции валидации графа без React.
+
+## Правила
+
+- Не импортировать React или Next из shared packages.
+- Валидаторы должны быть **детерминированными** и тестируемыми; UI только вызывает и отображает результат.
+- Экспорт через явные entry points (`package.json` `exports`), избегать глубоких относительных импортов из приложений.

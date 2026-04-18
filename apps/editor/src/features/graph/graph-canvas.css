@@ -1,0 +1,43 @@
+/* React Flow: кастомные узлы не должны обрезать handles и «хвосты» рёбер */
+.graph-canvas .react-flow__node {
+  overflow: visible;
+}
+
+/*
+ * Рёбра поверх карточек: слой SVG выше .react-flow__nodes.
+ * У .react-flow__edges в дефолтном RF pointer-events: none — клики в «пустых» местах
+ * проходят к нодам и ручкам; интерактив только path (visibleStroke) и подписи.
+ */
+.graph-canvas .react-flow__viewport {
+  position: relative;
+}
+
+.graph-canvas .react-flow__nodes {
+  position: relative;
+  z-index: 1;
+}
+
+.graph-canvas svg.react-flow__edges {
+  z-index: 2 !important;
+}
+
+.graph-canvas .react-flow__edgelabel-renderer {
+  z-index: 3;
+}
+
+/*
+ * Дефолт RF: .react-flow__handle { pointer-events: none }, пока нет .connectionindicator.
+ * Мини-карточки выбора с isConnectableStart={false} не получают connectionindicator — без этого
+ * правила точки не кликабельны и не участвуют в hit-test.
+ */
+.graph-canvas .react-flow__node .react-flow__handle {
+  pointer-events: auto !important;
+}
+
+.graph-canvas .react-flow__node .react-flow__handle.source {
+  cursor: crosshair;
+}
+
+.graph-canvas .react-flow__node .react-flow__handle.target {
+  cursor: crosshair;
+}

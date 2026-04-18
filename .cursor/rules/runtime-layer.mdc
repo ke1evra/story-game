@@ -1,0 +1,22 @@
+---
+description: Runtime app — player state, conditions, published API
+globs: apps/runtime/**/*,**/runtime/**/*
+alwaysApply: false
+---
+
+# Runtime layer
+
+## Данные
+
+- Загружать только **опубликованный** контент и стабильные идентификаторы из контракта API.
+- Кэширование по story id / версии / `updatedAt` — явно в коде или через заголовки.
+
+## Состояние прохождения
+
+- Flags, skills, relationships — **runtime state** (память клиента, local storage или backend user progress — по продуктовому решению).
+- Определения навыков и флагов — из Payload; значения — в state engine.
+
+## Логика
+
+- Условия и эффекты интерпретировать по общим типам из `packages/types` (один источник семантики с авторингом).
+- Переходы только по **Transition** (или эквивалентному явному полю), не по неявным вложенностям.

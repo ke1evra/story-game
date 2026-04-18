@@ -1,0 +1,23 @@
+---
+description: Payload CMS — collections, relations, hooks, API
+globs: apps/cms/**/*,**/payload.config.*,**/collections/**/*
+alwaysApply: false
+---
+
+# Payload layer
+
+## Принципы
+
+- Коллекции отражают **доменную модель** (Story, Chapter, Scene, Transition, Ending, и т.д.), не экраны редактора.
+- Переходы — **явные** документы или поля с `relation` на целевую Scene/Ending; валидация XOR цели на уровне hook/field validate.
+- Используй **draft/publish**; runtime потребляет только согласованный published-контракт.
+
+## Паттерны
+
+- Для графа редактора: опциональные поля `editorPosition: { x, y }` на Scene/Ending — только для UI.
+- Тяжёлые read для канваса — кастомный endpoint, возвращающий snapshot графа, чтобы избежать N+1.
+- `access` и роли Payload — отдельно от игровых «skills»; не смешивать в одной коллекции без явной причины.
+
+## Типизация
+
+- Дублируй критичные типы в `packages/types` и держи поля Payload согласованными с DTO.
