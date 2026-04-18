@@ -1,0 +1,6 @@
+{
+  "npm.scriptRunner": "npm",
+  "terminal.integrated.automationProfile.windows": {
+    "path": "C:\\Windows\\System32\\cmd.exe"
+  }
+}
